@@ -171,12 +171,15 @@ export class HackerNewsComponent implements OnDestroy {
   selectedCategory = this.categories[0];
   levelOptions = ['all', '5', '4', '3', '2', '1'];
   selectedLevel = 'all';
+  // 只显示有中文摘要的数据
+  hasSummary = false;
 
   // 移动端状态：搜索展开、筛选弹层、筛选项草稿
   mobileSearchOpen = false;
   filtersOpen = false;
   draftCategory = this.categories[0];
   draftLevel = 'all';
+  draftHasSummary = false;
   isLoadingMore = false;
   isSearching = false;
 
@@ -186,6 +189,9 @@ export class HackerNewsComponent implements OnDestroy {
       count++;
     }
     if (this.selectedLevel !== 'all') {
+      count++;
+    }
+    if (this.hasSummary) {
       count++;
     }
     return count;
@@ -223,6 +229,7 @@ export class HackerNewsComponent implements OnDestroy {
       category: this.selectedCategory,
       searchKeyword: this.searchKeyword,
       level: this.selectedLevel === 'all' ? null : parseInt(this.selectedLevel),
+      hasSummary: this.hasSummary,
     };
   }
 
@@ -291,6 +298,7 @@ export class HackerNewsComponent implements OnDestroy {
   openFilters(): void {
     this.draftCategory = this.selectedCategory;
     this.draftLevel = this.selectedLevel;
+    this.draftHasSummary = this.hasSummary;
     this.filtersOpen = true;
     document.body.style.overflow = 'hidden';
   }
@@ -303,6 +311,7 @@ export class HackerNewsComponent implements OnDestroy {
   applyFilters(): void {
     this.selectedCategory = this.draftCategory;
     this.selectedLevel = this.draftLevel;
+    this.hasSummary = this.draftHasSummary;
     this.closeFilters();
     this.resp.page = 1;
     this.getHackerNews();
@@ -311,6 +320,7 @@ export class HackerNewsComponent implements OnDestroy {
   resetFilters(): void {
     this.draftCategory = this.categories[0];
     this.draftLevel = 'all';
+    this.draftHasSummary = false;
   }
 
   clearCategory(): void {
@@ -325,6 +335,12 @@ export class HackerNewsComponent implements OnDestroy {
     this.getHackerNews();
   }
 
+  clearHasSummary(): void {
+    this.hasSummary = false;
+    this.resp.page = 1;
+    this.getHackerNews();
+  }
+
   onCategoryChange(category: string): void {
     this.selectedCategory = category;
     this.resp.page = 1; // 切换分类时重置页码
@@ -333,6 +349,12 @@ export class HackerNewsComponent implements OnDestroy {
 
   onLevelChange(level: string): void {
     this.selectedLevel = level;
+    this.resp.page = 1; // 切换筛选时重置页码
+    this.getHackerNews();
+  }
+
+  onHasSummaryChange(hasSummary: boolean): void {
+    this.hasSummary = hasSummary;
     this.resp.page = 1; // 切换筛选时重置页码
     this.getHackerNews();
   }
