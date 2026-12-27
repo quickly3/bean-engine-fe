@@ -33,15 +33,17 @@
         </button>
       </div>
       <ul class="navbar-nav me-auto">
-        <li class="nav-item" *ngFor="let item of items">
-          <a
-            class="nav-link"
-            href="#/{{item.value}}"
-            [ngClass]="{ active: router.url.indexOf(item.value) > -1 }"
-            (click)="closeNav()"
-            >{{ item.label }}</a
-          >
-        </li>
+        <ng-container *ngFor="let item of items">
+          <li class="nav-item" *ngIf="!item.auth || isLoggedIn">
+            <a
+              class="nav-link"
+              href="#/{{item.value}}"
+              [ngClass]="{ active: router.url.indexOf(item.value) > -1 }"
+              (click)="closeNav()"
+              >{{ item.label }}</a
+            >
+          </li>
+        </ng-container>
         <li class="nav-item">
           <a
             class="nav-link"

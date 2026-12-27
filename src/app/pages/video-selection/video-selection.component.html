@@ -1,0 +1,144 @@
+<app-nav></app-nav>
+
+<div class="vs-page">
+  <ng-container *ngIf="isLoggedIn; else loginTip">
+  <div class="vs-header">
+    <div class="vs-title">
+      <span class="vs-title-text">视频日报选题</span>
+      <span class="vs-sub">
+        AI 结合中文摘要打吸引力分，人工勾选终选名单（最多
+        {{ maxSelection }} 条），保存后 video:daily 流水线优先使用
+      </span>
+    </div>
+    <div class="vs-actions">
+      <input
+        type="date"
+        class="vs-date"
+        [(ngModel)]="date"
+        (change)="onDateChange()"
+      />
+      <span class="vs-count" [class.full]="selectedCount >= maxSelection">
+        已选 {{ selectedCount }}/{{ maxSelection }}
+      </span>
+      <button
+        type="button"
+        class="vs-save"
+        [disabled]="saving || selectedCount === 0"
+        (click)="saveSelection()"
+      >
+        {{ saving ? "保存中…" : "保存终选" }}
+      </button>
+    </div>
+  </div>
+
+  <div class="vs-tip" *ngIf="limitTip">最多只能终选 {{ maxSelection }} 条</div>
+  <div class="vs-tip" *ngIf="savedFlag">
+    终选名单已保存，可运行
+    <code>npm run cli -- video:daily --date {{ date }}</code>
+    生成视频
+  </div>
+  <div class="vs-error" *ngIf="error">{{ error }}</div>
+  <div class="vs-loading" *ngIf="loading"><span></span></div>
+  <div class="vs-analyzing" *ngIf="!loading && analyzing">
+    AI 正在打分（{{ resp?.analyzed ?? 0 }}/{{ resp?.total ?? 0 }}），完成一条显示一条，可稍后再来…
+  </div>
+
+  <div class="vs-sortbar" *ngIf="resp?.items?.length">
+    <span class="vs-sort-label">排序：</span>
+    <button
+      type="button"
+      class="vs-sort-btn"
+      *ngFor="let s of sortOptions"
+      [class.active]="sortKey === s.key"
+      (click)="setSort(s.key)"
+    >
+      {{ s.label }}
+    </button>
+  </div>
+
+  <div class="vs-list">
+    <div class="vs-empty" *ngIf="!loading && resp && resp.items.length === 0">
+      该日期没有已生成中文摘要的 AI 类新闻
+    </div>
+
+    <div
+      class="vs-item"
+      *ngFor="let item of sortedItems"
+      [class.checked]="item._selected"
+      [class.pending]="item.totalScore == null"
+    >
+      <label class="vs-check">
+        <input
+          type="checkbox"
+          [checked]="item._selected"
+          (change)="toggleSelect(item)"
+        />
+      </label>
+      <div class="vs-main">
+        <div class="vs-head">
+          <a
+            [href]="item.url || '#'"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="vs-link"
+          >
+            {{ item.title_cn || item.title || "(无标题)" }}
+          </a>
+          <span class="vs-domain" *ngIf="item.domain">{{ item.domain }}</span>
+        </div>
+
+        <ng-container *ngIf="item.totalScore != null">
+          <div class="vs-score-row">
+            <span class="vs-score">{{ item.totalScore }}</span>
+            <span class="vs-dims">
+              <span
+                class="vs-dim"
+                *ngFor="let d of dimensionList(item)"
+                [ngClass]="'dim-' + d.key"
+                >{{ d.label }}
+                {{ d.value != null ? d.value : "—" }}</span
+              >
+            </span>
+          </div>
+          <div class="vs-reason" *ngIf="item.reason">{{ item.reason }}</div>
+          <div class="vs-hook" *ngIf="item.hook">钩子：{{ item.hook }}</div>
+          <button
+            type="button"
+            class="vs-summary-toggle"
+            *ngIf="item.summary_cn"
+            (click)="toggleSummary(item)"
+          >
+            {{ item._showSummary ? "收起摘要" : "展开摘要" }}
+            <span class="vs-chevron" [class.open]="item._showSummary"></span>
+          </button>
+          <div
+            class="vs-summary"
+            *ngIf="item._showSummary && item.summary_cn"
+          >
+            <markdown
+              [data]="item.summary_cn"
+              [disableSanitizer]="false"
+            ></markdown>
+          </div>
+        </ng-container>
+
+        <div class="vs-pending-text" *ngIf="item.totalScore == null">
+          等待 AI 打分…
+        </div>
+      </div>
+
+      <div class="vs-side" *ngIf="item.dimensions">
+        <vs-stat-panel
+          [dimensions]="item.dimensions"
+          [totalScore]="item.totalScore"
+        ></vs-stat-panel>
+      </div>
+    </div>
+  </div>
+  </ng-container>
+  <ng-template #loginTip>
+    <div class="vs-login">
+      请先通过顶部导航的「登录」按钮登录，再使用视频日报选题功能。
+    </div>
+  </ng-template>
+</div>

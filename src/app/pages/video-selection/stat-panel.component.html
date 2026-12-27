@@ -1,0 +1,42 @@
+<div class="stat-panel">
+  <svg viewBox="0 0 170 160" class="stat-chart" aria-hidden="true">
+    <polygon class="ring" [attr.points]="ringPoints(1)" />
+    <polygon class="ring" [attr.points]="ringPoints(0.75)" />
+    <polygon class="ring" [attr.points]="ringPoints(0.5)" />
+    <polygon class="ring" [attr.points]="ringPoints(0.25)" />
+    <line
+      class="axis"
+      *ngFor="let p of axisEnds"
+      [attr.x1]="85"
+      [attr.y1]="82"
+      [attr.x2]="p.x"
+      [attr.y2]="p.y"
+    />
+    <polygon *ngIf="totalScore != null" class="value" [attr.points]="valuePoints" />
+    <text
+      class="vlabel"
+      *ngFor="let a of axisLabels"
+      [attr.x]="a.x"
+      [attr.y]="a.y"
+      [attr.text-anchor]="a.anchor"
+    >
+      {{ a.text }}
+    </text>
+    <text
+      class="vgrade"
+      *ngFor="let g of vertexGrades"
+      [attr.x]="g.x"
+      [attr.y]="g.y"
+      [attr.text-anchor]="'middle'"
+      [ngClass]="'grade-' + g.grade"
+    >
+      {{ g.grade }}
+    </text>
+    <text *ngIf="totalScore != null" class="vtotal" x="85" y="84" text-anchor="middle">
+      {{ totalScore }}
+    </text>
+    <text *ngIf="totalScore != null" class="vtotal-label" x="85" y="96" text-anchor="middle">
+      综合
+    </text>
+  </svg>
+</div>

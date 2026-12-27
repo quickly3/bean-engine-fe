@@ -1,7 +1,12 @@
 import { Injectable } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import {
+  HttpClient,
+  HttpHeaders,
+  HttpParams,
+} from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { environment } from 'src/environments/environment';
+import { AuthService } from './auth.service';
 
 export enum HackNewsSummaryJobStatus {
   PENDING = 'pending',
@@ -43,8 +48,18 @@ export interface HackerNewsResponse {
 @Injectable({ providedIn: 'root' })
 export class HackerNewsService {
   apiURL: string;
-  constructor(private http: HttpClient) {
+  constructor(
+    private http: HttpClient,
+    private authService: AuthService
+  ) {
     this.apiURL = environment.apiURL;
+  }
+
+  // 需要登录的接口统一携带 Bearer Token（无拦截器，沿用项目手动 header 模式）
+  private authHeaders(): HttpHeaders {
+    return new HttpHeaders({
+      Authorization: `Bearer ${this.authService.getToken()}`,
+    });
   }
 
   /**
@@ -65,5 +80,30 @@ export class HackerNewsService {
    */
   summarizeJob(id: number): Observable<any> {
     return this.http.post(this.apiURL + '/hacknews/summarize-jobs', { id });
+  }
+
+  /**
+   * 查询视频日报选题候选（含 AI 吸引力打分），缺省为昨天；需登录
+   */
+  getVideoSelection(date?: string): Observable<any> {
+    let params = new HttpParams();
+    if (date) {
+      params = params.set('date', date);
+    }
+    return this.http.get(this.apiURL + '/hacknews/video-selection', {
+      params,
+      headers: this.authHeaders(),
+    });
+  }
+
+  /**
+   * 保存视频日报人工终选名单（最多 15 条）；需登录
+   */
+  saveVideoSelection(date: string, ids: number[]): Observable<any> {
+    return this.http.post(
+      this.apiURL + '/hacknews/video-selection',
+      { date, ids },
+      { headers: this.authHeaders() }
+    );
   }
 }

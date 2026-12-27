@@ -22,6 +22,8 @@ import { UpVideosComponent } from './pages/up-videos/up-videos.component';
 import { UpAnalysisComponent } from './pages/up-analysis/up-analysis.component';
 import { NumberUnitPipe } from './pipes/number-unit.pipe';
 import { HackerNewsComponent } from './pages/hacker-news/hacker-news.component';
+import { VideoSelectionComponent } from './pages/video-selection/video-selection.component';
+import { StatPanelComponent } from './pages/video-selection/stat-panel.component';
 import { WbgComponent } from './pages/wbg/wbg.component';
 import { DataSourcesPanelComponent } from './pages/wbg/components/data-sources-panel/data-sources-panel.component';
 import { IndicatorsPanelComponent } from './pages/wbg/components/indicators-panel/indicators-panel.component';
@@ -47,6 +49,8 @@ import * as echarts from 'echarts';
     ...SubGraphComponents.allComponents,
     SubGraphComponents.subComponents,
     HackerNewsComponent,
+    VideoSelectionComponent,
+    StatPanelComponent,
     WbgComponent,
     DataSourcesPanelComponent,
     IndicatorsPanelComponent,

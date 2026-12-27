@@ -1,0 +1,79 @@
+/* JoJo 能力面板 · 浅色紧凑版：与 HN 橙风格协调 */
+.stat-panel {
+  background: #fffdf8;
+  border: 1px solid #f0dfc8;
+  border-radius: 8px;
+  padding: 6px 4px;
+}
+
+.stat-chart {
+  display: block;
+  width: 100%;
+}
+
+.ring {
+  fill: none;
+  stroke: #eeddc2;
+  stroke-width: 1;
+}
+
+.axis {
+  stroke: #f3e6d2;
+  stroke-width: 1;
+}
+
+.value {
+  fill: rgba(255, 102, 0, 0.22);
+  stroke: #ff6600;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.vlabel {
+  fill: #8a8a8a;
+  font-size: 11px;
+}
+
+/* 顶点等级字母：A 橙金 → B 橙 → C 蓝 → D/E 灰阶 */
+.vgrade {
+  font-size: 14px;
+  font-weight: bold;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+.grade-A {
+  fill: #ff6600;
+}
+
+.grade-B {
+  fill: #f0a030;
+}
+
+.grade-C {
+  fill: #4a90d9;
+}
+
+.grade-D {
+  fill: #a0a0a0;
+}
+
+.grade-E {
+  fill: #c4c4c4;
+}
+
+.grade-NA {
+  fill: #c4c4c4;
+}
+
+/* 中心综合评分 */
+.vtotal {
+  fill: #222;
+  font-size: 15px;
+  font-weight: bold;
+  font-family: Consolas, Menlo, monospace;
+}
+
+.vtotal-label {
+  fill: #b0b0b0;
+  font-size: 9px;
+}

@@ -1,0 +1,521 @@
+/* 视频日报选题页 */
+.vs-page {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 16px 12px 32px;
+}
+
+.vs-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.vs-title {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.vs-title-text {
+  font-size: 22px;
+  font-weight: bold;
+  color: #111;
+}
+
+.vs-sub {
+  font-size: 13px;
+  color: #888;
+}
+
+.vs-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vs-date {
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 14px;
+  color: #111;
+}
+
+.vs-count {
+  font-size: 14px;
+  color: #666;
+
+  &.full {
+    color: #ff6600;
+    font-weight: bold;
+  }
+}
+
+.vs-save {
+  background-color: #ff6600;
+  color: #fff;
+  border: none;
+  border-radius: 4px;
+  padding: 6px 14px;
+  font-size: 14px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #e55c00;
+  }
+
+  &:disabled {
+    background-color: #f5b183;
+    cursor: default;
+  }
+}
+
+.vs-tip {
+  font-size: 13px;
+  color: #0a7a2f;
+  background: #effaf1;
+  border: 1px solid #cdeed6;
+  border-radius: 4px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+
+  code {
+    background: #f4f4f4;
+    padding: 1px 4px;
+    border-radius: 3px;
+  }
+}
+
+.vs-error {
+  font-size: 13px;
+  color: #c0392b;
+  background: #fdf1ef;
+  border: 1px solid #f5c6bd;
+  border-radius: 4px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+}
+
+.vs-analyzing {
+  font-size: 13px;
+  color: #b26a00;
+  background: #fff7e8;
+  border: 1px solid #f5dfb8;
+  border-radius: 4px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+}
+
+.vs-loading {
+  height: 3px;
+  overflow: hidden;
+  background: #f2f2f2;
+  border-radius: 2px;
+  margin-bottom: 10px;
+
+  span {
+    display: block;
+    width: 40%;
+    height: 100%;
+    background: #ff6600;
+    border-radius: 2px;
+    animation: vs-progress-move 1s ease-in-out infinite;
+  }
+}
+
+@keyframes vs-progress-move {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(350%);
+  }
+}
+
+.vs-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vs-empty {
+  font-size: 14px;
+  color: #888;
+  text-align: center;
+  padding: 32px 0;
+}
+
+.vs-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  border: 1px solid #e8e8e8;
+  border-radius: 8px;
+  background: #fff;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+  &:hover {
+    border-color: #f0b280;
+    box-shadow: 0 2px 8px rgba(255, 102, 0, 0.08);
+  }
+
+  &.checked {
+    border-color: #ff6600;
+    background: #fff8f3;
+  }
+
+  &.pending {
+    opacity: 0.6;
+  }
+}
+
+/* 左侧信息区 */
+.vs-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 右侧能力面板：固定宽度侧栏 */
+.vs-side {
+  width: 188px;
+  flex-shrink: 0;
+  display: flex;
+
+  vs-stat-panel {
+    flex: 1;
+    display: block;
+  }
+}
+
+.vs-check {
+  padding-top: 3px;
+
+  input {
+    width: 16px;
+    height: 16px;
+    cursor: pointer;
+    accent-color: #ff6600;
+  }
+}
+
+.vs-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vs-head {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vs-link {
+  color: #111;
+  font-size: 15px;
+  line-height: 1.5;
+  text-decoration: none;
+  word-break: break-word;
+
+  &:hover {
+    color: #ff6600;
+  }
+}
+
+.vs-domain {
+  font-size: 12px;
+  color: #999;
+}
+
+.vs-score-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.vs-score {
+  display: inline-block;
+  min-width: 40px;
+  text-align: center;
+  background: #ff6600;
+  color: #fff;
+  font-weight: bold;
+  font-size: 14px;
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+.vs-dims {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vs-dim {
+  font-size: 12px;
+  color: #666;
+  background: #f0f0f0;
+  border-radius: 3px;
+  padding: 2px 6px;
+}
+
+/* 五个维度的配色：浅底 + 深色文字 */
+.dim-impact {
+  color: #c0392b;
+  background: #fdeceb;
+}
+
+.dim-novelty {
+  color: #0a7a2f;
+  background: #e7f8ec;
+}
+
+.dim-handsOn {
+  color: #1c5d99;
+  background: #e8f1fb;
+}
+
+.dim-buzz {
+  color: #6d3fa0;
+  background: #f2ecfa;
+}
+
+.dim-story {
+  color: #a06a00;
+  background: #fdf3df;
+}
+
+.dim-chinaRelevance {
+  color: #c2185b;
+  background: #fbe4ee;
+}
+
+/* 排序栏 */
+.vs-sortbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.vs-sort-label {
+  font-size: 13px;
+  color: #888;
+}
+
+.vs-sort-btn {
+  background: #fff;
+  border: 1px solid #ddd;
+  border-radius: 999px;
+  padding: 4px 12px;
+  font-size: 13px;
+  color: #666;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease,
+    border-color 0.15s ease;
+
+  &:hover {
+    border-color: #ff6600;
+    color: #ff6600;
+  }
+
+  &.active {
+    background: #ff6600;
+    border-color: #ff6600;
+    color: #fff;
+    font-weight: bold;
+  }
+}
+
+.vs-reason {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #444;
+}
+
+.vs-hook {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #b26a00;
+}
+
+/* 摘要展开按钮：无边框文字按钮 + 旋转箭头 */
+.vs-summary-toggle {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: transparent;
+  border: none;
+  padding: 2px 0;
+  font-size: 13px;
+  color: #ff6600;
+  cursor: pointer;
+
+  &:hover {
+    color: #e55c00;
+    text-decoration: underline;
+  }
+}
+
+.vs-chevron {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-1px);
+  transition: transform 0.15s ease;
+
+  &.open {
+    transform: rotate(-135deg) translateY(-2px);
+  }
+}
+
+.vs-pending-text {
+  font-size: 13px;
+  color: #999;
+}
+
+/* 摘要面板：与 hacker-news 页 .hn-md-panel 同款样式 */
+.vs-summary {
+  margin: 4px 0 8px;
+  padding: 12px 16px;
+  background: #fff;
+  border: 1px solid #e0e0d8;
+  border-left: 4px solid #ff6600;
+  border-radius: 4px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #222;
+  max-height: 560px;
+  max-width: 100%;
+  overflow: auto;
+  word-break: break-word;
+
+  ::ng-deep {
+    markdown {
+      display: block;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      font-size: 18px;
+      font-weight: bold;
+      margin: 12px 0 8px;
+      line-height: 1.4;
+    }
+
+    p,
+    ul,
+    ol {
+      margin: 0 0 10px;
+    }
+
+    ul,
+    ol {
+      padding-left: 22px;
+    }
+
+    a {
+      word-break: break-all;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    pre {
+      background: #f6f6ef;
+      border: 1px solid #e0e0d8;
+      border-radius: 3px;
+      padding: 10px;
+      overflow: auto;
+      max-width: 100%;
+    }
+
+    code {
+      font-size: 13px;
+      word-break: break-word;
+    }
+
+    table {
+      display: block;
+      border-collapse: collapse;
+      margin: 8px 0;
+      max-width: 100%;
+      overflow: auto;
+
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 6px 10px;
+      }
+    }
+  }
+}
+
+/* 移动端：头部纵向排布，能力面板换行到底部 */
+@media (max-width: 600px) {
+  .vs-page {
+    padding: 12px 10px 24px;
+  }
+
+  .vs-header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vs-actions {
+    justify-content: space-between;
+  }
+
+  .vs-item {
+    flex-wrap: wrap;
+  }
+
+  .vs-side {
+    width: 100%;
+    order: 9;
+
+    vs-stat-panel {
+      max-width: 320px;
+      margin: 0 auto;
+    }
+  }
+
+  /* 与 hacker-news 移动端 .hn-md-panel 一致 */
+  .vs-summary {
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 10px 12px;
+    max-height: none;
+    margin-top: 10px;
+  }
+}
+
+/* 未登录提示 */
+.vs-login {
+  font-size: 15px;
+  color: #666;
+  background: #fff7f2;
+  border: 1px solid #f5c6bd;
+  border-radius: 8px;
+  padding: 32px 16px;
+  text-align: center;
+}
