@@ -33,6 +33,8 @@ export interface HackerNewsItem {
   url?: string | null;
   content?: string | null;
   summary_cn?: string | null;
+  /** 是否已生成 AI 日报场景页 */
+  scenePageGenerated?: boolean;
   fetchStatus?: HackNewsSummaryJobStatus | null;
   createdAt?: string | null;
   updatedAt?: string | null;
@@ -80,6 +82,25 @@ export class HackerNewsService {
    */
   summarizeJob(id: number): Observable<any> {
     return this.http.post(this.apiURL + '/hacknews/summarize-jobs', { id });
+  }
+
+  /**
+   * 触发后端根据单条新闻的中文摘要生成 AI 日报场景页（结果存入后端 DB）
+   */
+  generateScenePage(id: number): Observable<any> {
+    return this.http.post(this.apiURL + '/hacknews/scene-page', { id }, {
+      headers: this.authHeaders(),
+    });
+  }
+
+  /**
+   * 获取已生成的 AI 日报场景页完整 HTML
+   */
+  getScenePage(id: number): Observable<string> {
+    return this.http.get(this.apiURL + `/hacknews/scene-page/${id}`, {
+      headers: this.authHeaders(),
+      responseType: 'text',
+    });
   }
 
   /**

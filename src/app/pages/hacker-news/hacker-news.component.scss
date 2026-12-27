@@ -506,6 +506,38 @@
   }
 }
 
+// AI 日报场景页生成按钮
+.hn-scene-btn {
+  background: #b35c00;
+  border-color: #b35c00;
+
+  &:hover {
+    background: #8f4a00;
+    border-color: #8f4a00;
+  }
+
+  &:disabled {
+    background: #9aa5ad;
+    border-color: #9aa5ad;
+  }
+}
+
+// AI 日报场景页查看按钮
+.hn-scene-view-btn {
+  background: #00695c;
+  border-color: #00695c;
+
+  &:hover {
+    background: #004d43;
+    border-color: #004d43;
+  }
+
+  &:disabled {
+    background: #9aa5ad;
+    border-color: #9aa5ad;
+  }
+}
+
 // 爬取任务状态徽章
 .hn-job-badge {
   display: inline-block;

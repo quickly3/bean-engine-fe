@@ -921,6 +921,91 @@ export class HackerNewsComponent implements OnDestroy {
     return '抓取内容';
   }
 
+  // AI 日报场景页：生成按钮要求已登录且有中文摘要、尚未生成过
+  showSceneGenBtn(item: any): boolean {
+    return (
+      this.authService.isLoggedIn() &&
+      !!item.summary_cn &&
+      !item.scenePageGenerated
+    );
+  }
+
+  // 查看按钮：已生成过场景页（主表标记由后端返回）
+  showSceneViewBtn(item: any): boolean {
+    return this.authService.isLoggedIn() && !!item.scenePageGenerated;
+  }
+
+  sceneGenBtnText(item: any): string {
+    if (item._generatingScene) return '生成中…';
+    if (item._sceneFailed) return '生成失败';
+    return '生成AI日报页';
+  }
+
+  sceneViewBtnText(item: any): string {
+    return item._openingScene ? '打开中…' : '查看AI日报页';
+  }
+
+  /**
+   * 触发后端根据中文摘要生成单条新闻的 AI 日报场景页（LLM 调用，耗时较长）。
+   * 成功后后端标记 scenePageGenerated，按钮自动切换为"查看AI日报页"。
+   */
+  generateScenePage(item: any): void {
+    if (item._generatingScene || item.id == null) return;
+    item._generatingScene = true;
+    this.hackerNewsService.generateScenePage(item.id).subscribe({
+      next: () => {
+        item._generatingScene = false;
+        item.scenePageGenerated = true;
+      },
+      error: () => {
+        item._generatingScene = false;
+        item._sceneFailed = true;
+        setTimeout(() => {
+          item._sceneFailed = false;
+        }, 2000);
+      },
+    });
+  }
+
+  /**
+   * 新窗口打开已生成的 AI 日报场景页。
+   * 先在用户手势内打开空白窗口，避免异步请求完成后新窗口被拦截；
+   * 页面 HTML 由后端 DB 返回，与视频流程渲染的报纸版式一致。
+   */
+  openScenePage(item: any): void {
+    if (item._openingScene || !item.scenePageGenerated || item.id == null) {
+      return;
+    }
+    const win = window.open('', '_blank');
+    if (!win) {
+      alert('浏览器拦截了新窗口，请允许本站弹出窗口后重试');
+      return;
+    }
+    win.document.write(
+      '<meta charset="utf-8"><p style="font-family:sans-serif">加载中…</p>'
+    );
+    item._openingScene = true;
+    this.hackerNewsService.getScenePage(item.id).subscribe({
+      next: (html: string) => {
+        item._openingScene = false;
+        if (win.closed) return;
+        win.document.open();
+        win.document.write(html);
+        win.document.close();
+      },
+      error: () => {
+        item._openingScene = false;
+        if (!win.closed) {
+          win.document.open();
+          win.document.write(
+            '<meta charset="utf-8"><p style="font-family:sans-serif">场景页加载失败，请稍后重试</p>'
+          );
+          win.document.close();
+        }
+      },
+    });
+  }
+
   // 抓取任务入队后，定时重新请求列表接口，刷新任务状态与抓取结果
   private startPolling(): void {
     this.pollAttempts = 0;
@@ -968,6 +1053,9 @@ export class HackerNewsComponent implements OnDestroy {
         ...it,
         _showSummary: prev._showSummary,
         _showContent: prev._showContent,
+        // 保留进行中的生成/打开状态，避免轮询刷新后按钮状态丢失
+        _generatingScene: prev._generatingScene,
+        _openingScene: prev._openingScene,
         // 列表接口未返回任务状态时，保留本地已知的进行中状态
         fetchStatus:
           it.fetchStatus ??

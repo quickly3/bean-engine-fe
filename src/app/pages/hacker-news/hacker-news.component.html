@@ -293,6 +293,28 @@
                   {{ fetchBtnText(item) }}
                 </button>
               </ng-container>
+              <ng-container *ngIf="showSceneGenBtn(item)">
+                <span class="hn-separator">|</span>
+                <button
+                  type="button"
+                  class="hn-md-btn hn-scene-btn"
+                  [disabled]="item._generatingScene"
+                  (click)="generateScenePage(item)"
+                >
+                  {{ sceneGenBtnText(item) }}
+                </button>
+              </ng-container>
+              <ng-container *ngIf="showSceneViewBtn(item)">
+                <span class="hn-separator">|</span>
+                <button
+                  type="button"
+                  class="hn-md-btn hn-scene-view-btn"
+                  [disabled]="item._openingScene"
+                  (click)="openScenePage(item)"
+                >
+                  {{ sceneViewBtnText(item) }}
+                </button>
+              </ng-container>
               <span
                 class="hn-job-badge"
                 *ngIf="showJobBadge(item)"
