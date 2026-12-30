@@ -15,7 +15,7 @@ import { WbgComponent } from './pages/wbg/wbg.component';
 import { BlogComponent } from './pages/blog/blog.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'hackerNews', pathMatch: 'full' },
+  { path: '', redirectTo: 'blog', pathMatch: 'full' },
   // { path: 'search', component: SearchComponent },
   // { path: 'bili-up', component: BiliUpComponent },
   // { path: 'graph', component: GraphComponent },
