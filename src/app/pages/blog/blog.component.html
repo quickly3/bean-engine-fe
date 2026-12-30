@@ -1,0 +1,60 @@
+<app-nav></app-nav>
+
+<div class="blog-page">
+  <header class="blog-hero">
+    <h1 class="blog-hero-title">Search Gank 博客</h1>
+    <p class="blog-hero-sub">
+      记录 AI 新闻聚合、前端工程与数据可视化上的实践与取舍
+    </p>
+    <div class="blog-hero-meta">
+      <span>{{ posts.length }} 篇文章</span>
+      <span class="blog-hero-dot">·</span>
+      <span>最近更新 {{ formatDate(latestDate) }}</span>
+    </div>
+  </header>
+
+  <div class="blog-filter">
+    <button
+      type="button"
+      class="blog-filter-btn"
+      *ngFor="let category of categories"
+      [class.active]="activeCategory === category"
+      (click)="setCategory(category)"
+    >
+      {{ category }}
+    </button>
+  </div>
+
+  <div class="blog-list">
+    <article
+      class="blog-card"
+      *ngFor="let post of visiblePosts"
+      [class.open]="expandedId === post.id"
+    >
+      <button type="button" class="blog-card-head" (click)="toggle(post)">
+        <div class="blog-card-top">
+          <span class="blog-category">{{ post.category }}</span>
+          <span class="blog-date">{{ formatDate(post.date) }}</span>
+          <span class="blog-read">约 {{ post.readingTime }} 分钟</span>
+        </div>
+        <h2 class="blog-card-title">{{ post.title }}</h2>
+        <p class="blog-excerpt">{{ post.excerpt }}</p>
+        <div class="blog-tags">
+          <span class="blog-tag" *ngFor="let tag of post.tags">#{{ tag }}</span>
+        </div>
+        <span class="blog-toggle">
+          {{ expandedId === post.id ? "收起全文" : "阅读全文" }}
+          <span class="blog-chevron" [class.up]="expandedId === post.id"></span>
+        </span>
+      </button>
+
+      <div class="blog-content" *ngIf="expandedId === post.id">
+        <markdown [data]="post.content"></markdown>
+      </div>
+    </article>
+
+    <div class="blog-empty" *ngIf="visiblePosts.length === 0">
+      该分类下暂无文章
+    </div>
+  </div>
+</div>

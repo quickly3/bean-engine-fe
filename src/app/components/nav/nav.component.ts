@@ -11,17 +11,18 @@ import { AuthService, LoginResponse, UserInfo } from '../../api/auth.service';
 export class NavComponent implements OnInit {
   navShow = false;
   items = [
-    { label: '搜索引擎', value: 'search' },
-    { label: 'B站Up', value: 'bili-up' },
-    { label: '数据可视化', value: 'graph' },
-    { label: '每日新闻', value: 'news' },
-    { label: '36氪新闻', value: 'kr-news' },
-    { label: 'Github最热项目', value: 'github' },
-    { label: '图表', value: 'chart' },
-    { label: 'HackerNews', value: 'hackerNews' },
+    // { label: '搜索引擎', value: 'search' },
+    // { label: 'B站Up', value: 'bili-up' },
+    // { label: '数据可视化', value: 'graph' },
+    // { label: '每日新闻', value: 'news' },
+    // { label: '36氪新闻', value: 'kr-news' },
+    // { label: 'Github最热项目', value: 'github' },
+    // { label: '图表', value: 'chart' },
+    // { label: 'HackerNews', value: 'hackerNews' },
+    { label: '博客', value: 'blog' },
     // auth: true 表示需要登录后才在导航中显示
     { label: '视频日报选题', value: 'video-selection', auth: true },
-    { label: 'WBG指标', value: 'wbg' },
+    // { label: 'WBG指标', value: 'wbg' },
 
 
 ];

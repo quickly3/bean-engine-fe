@@ -25,6 +25,7 @@ import { HackerNewsComponent } from './pages/hacker-news/hacker-news.component';
 import { VideoSelectionComponent } from './pages/video-selection/video-selection.component';
 import { StatPanelComponent } from './pages/video-selection/stat-panel.component';
 import { WbgComponent } from './pages/wbg/wbg.component';
+import { BlogComponent } from './pages/blog/blog.component';
 import { DataSourcesPanelComponent } from './pages/wbg/components/data-sources-panel/data-sources-panel.component';
 import { IndicatorsPanelComponent } from './pages/wbg/components/indicators-panel/indicators-panel.component';
 import { IndicatorDataPanelComponent } from './pages/wbg/components/indicator-data-panel/indicator-data-panel.component';
@@ -57,6 +58,7 @@ import * as echarts from 'echarts';
     IndicatorDataPanelComponent,
     IndicatorTrendChartComponent,
     IndicatorBarRaceChartComponent,
+    BlogComponent,
   ],
   imports: [
     BrowserModule,

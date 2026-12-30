@@ -12,6 +12,7 @@ import { UpAnalysisComponent } from './pages/up-analysis/up-analysis.component';
 import { HackerNewsComponent } from './pages/hacker-news/hacker-news.component';
 import { VideoSelectionComponent } from './pages/video-selection/video-selection.component';
 import { WbgComponent } from './pages/wbg/wbg.component';
+import { BlogComponent } from './pages/blog/blog.component';
 
 const routes: Routes = [
   { path: '', redirectTo: 'hackerNews', pathMatch: 'full' },
@@ -24,6 +25,7 @@ const routes: Routes = [
   // { path: 'chart', component: ChartComponent },
   // { path: 'up-videos', component: UpVideosComponent },
   // { path: 'up-analysis', component: UpAnalysisComponent },
+  { path: 'blog', component: BlogComponent },
   { path: 'hackerNews', component: HackerNewsComponent },
   { path: 'video-selection', component: VideoSelectionComponent },
   // { path: 'wbg', component: WbgComponent },
