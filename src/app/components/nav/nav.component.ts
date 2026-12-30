@@ -18,7 +18,7 @@ export class NavComponent implements OnInit {
     // { label: '36氪新闻', value: 'kr-news' },
     // { label: 'Github最热项目', value: 'github' },
     // { label: '图表', value: 'chart' },
-    // { label: 'HackerNews', value: 'hackerNews' },
+    { label: 'HackerNews', value: 'hackerNews' },
     { label: '博客', value: 'blog' },
     // auth: true 表示需要登录后才在导航中显示
     { label: '视频日报选题', value: 'video-selection', auth: true },
