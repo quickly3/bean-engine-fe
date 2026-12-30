@@ -1,5 +1,5 @@
 export const environment = {
     production: false,
     title: 'Dev Environment Heading',
-    apiURL: 'http://searchgank.com:3000'
+    apiURL: 'http://8.138.132.214:3000'
   };
