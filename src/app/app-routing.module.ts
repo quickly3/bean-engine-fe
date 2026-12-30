@@ -14,19 +14,19 @@ import { VideoSelectionComponent } from './pages/video-selection/video-selection
 import { WbgComponent } from './pages/wbg/wbg.component';
 
 const routes: Routes = [
-  { path: '', redirectTo: 'search', pathMatch: 'full' },
-  { path: 'search', component: SearchComponent },
-  { path: 'bili-up', component: BiliUpComponent },
-  { path: 'graph', component: GraphComponent },
-  { path: 'news', component: NewsComponent },
-  { path: 'kr-news', component: KrNewsComponent },
-  { path: 'github', component: GithubComponent },
-  { path: 'chart', component: ChartComponent },
-  { path: 'up-videos', component: UpVideosComponent },
-  { path: 'up-analysis', component: UpAnalysisComponent },
+  { path: '', redirectTo: 'hackerNews', pathMatch: 'full' },
+  // { path: 'search', component: SearchComponent },
+  // { path: 'bili-up', component: BiliUpComponent },
+  // { path: 'graph', component: GraphComponent },
+  // { path: 'news', component: NewsComponent },
+  // { path: 'kr-news', component: KrNewsComponent },
+  // { path: 'github', component: GithubComponent },
+  // { path: 'chart', component: ChartComponent },
+  // { path: 'up-videos', component: UpVideosComponent },
+  // { path: 'up-analysis', component: UpAnalysisComponent },
   { path: 'hackerNews', component: HackerNewsComponent },
   { path: 'video-selection', component: VideoSelectionComponent },
-  { path: 'wbg', component: WbgComponent },
+  // { path: 'wbg', component: WbgComponent },
 ];
 
 @NgModule({
