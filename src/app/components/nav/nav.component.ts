@@ -18,14 +18,12 @@ export class NavComponent implements OnInit {
     // { label: '36氪新闻', value: 'kr-news' },
     // { label: 'Github最热项目', value: 'github' },
     // { label: '图表', value: 'chart' },
-    { label: 'HackerNews', value: 'hackerNews' },
     { label: '博客', value: 'blog' },
+    { label: 'HackerNews', value: 'hackerNews' },
     // auth: true 表示需要登录后才在导航中显示
     { label: '视频日报选题', value: 'video-selection', auth: true },
     // { label: 'WBG指标', value: 'wbg' },
-
-
-];
+  ];
   showLoginModal = false;
   showProfileModal = false;
   loginForm = { username: '', password: '' };
@@ -35,7 +33,10 @@ export class NavComponent implements OnInit {
   profileError = '';
   user: UserInfo | null = null;
 
-  constructor(public router: Router, private authService: AuthService) {
+  constructor(
+    public router: Router,
+    private authService: AuthService,
+  ) {
     this.router = router;
   }
 
@@ -65,7 +66,7 @@ export class NavComponent implements OnInit {
           !['accessToken', 'token', 'password'].includes(key) &&
           (typeof value === 'string' ||
             typeof value === 'number' ||
-            typeof value === 'boolean')
+            typeof value === 'boolean'),
       )
       .map(([key, value]) => ({ key, value: String(value) }));
   }

@@ -490,6 +490,24 @@ export class HackerNewsComponent implements OnDestroy {
     event.preventDefault();
   }
 
+  // 复制条目在数据库中的 ID
+  async copyItemId(item: any): Promise<void> {
+    if (item.id == null) return;
+    const text = String(item.id);
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error('Clipboard API unavailable');
+      }
+      await navigator.clipboard.writeText(text);
+    } catch {
+      this.copyPlainText(text);
+    }
+    item._copiedId = true;
+    setTimeout(() => {
+      item._copiedId = false;
+    }, 1500);
+  }
+
   // 复制摘要全文（Markdown 源文本）
   async copySummaryMarkdown(item: any): Promise<void> {
     const text = item.summary_cn || '';

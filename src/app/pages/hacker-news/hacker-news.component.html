@@ -321,6 +321,14 @@
                 [ngClass]="jobBadgeClass(item)"
                 >{{ jobBadgeText(item) }}</span
               >
+              <span class="hn-separator">|</span>
+              <button
+                type="button"
+                class="hn-md-btn hn-id-btn"
+                (click)="copyItemId(item)"
+              >
+                {{ item._copiedId ? "已复制" : "复制ID" }}
+              </button>
             </span>
             <div class="hn-en-block">
               <a
